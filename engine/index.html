@@ -51,6 +51,25 @@ background:var(--soft);border:0;border-radius:20px;padding:12px 18px;margin-top:
 .excerpt a{color:var(--blue2);text-decoration:none;font-size:14px}
 .btn{font-family:inherit;font-size:14.5px;cursor:pointer;border-radius:999px;padding:3px 16px;
 background:var(--green);color:#fff;border:0;margin-top:10px}
+.ans{font-size:16.5px;line-height:2.15}
+.ans h4{font-size:17px;color:var(--green);margin:14px 0 2px}
+.ans p{margin:4px 0}.ans li{margin-right:22px}
+.cite{display:inline-block;background:#e8f0fe;color:var(--blue2);border-radius:999px;
+padding:0 9px;font-size:12.5px;line-height:1.9;cursor:pointer;vertical-align:middle}
+.srcpanel{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.srcpanel>button{font-family:inherit;background:var(--soft);border:0;border-radius:999px;
+padding:2px 16px;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.src{border:1px solid var(--line);border-radius:16px;padding:8px 14px;margin-top:10px}
+.src .t{color:var(--green);font-size:15.5px}.src .s{font-size:12.5px;color:var(--muted)}
+.src .x{font-size:14.5px;line-height:2.05;color:#333}
+.src a{color:var(--blue2);text-decoration:none;font-size:14px}
+.src mark{background:#fff3b0;padding:0 2px;border-radius:4px}
+.fu{display:block;width:100%;text-align:right;font-family:inherit;font-size:15px;line-height:2;
+background:#f0f7f3;border:0;border-radius:16px;padding:8px 16px;margin-top:8px;cursor:pointer;color:var(--ink)}
+.stage{color:var(--muted);font-size:15px}
+.dots::after{content:'';animation:dt 1.2s steps(4) infinite}
+@keyframes dt{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.actrow{display:flex;gap:8px;flex-wrap:wrap}
 textarea.prompt{width:100%;font-family:inherit;font-size:16px;line-height:2;border:1px solid var(--line);
 border-radius:18px;padding:10px 14px;resize:vertical}
 .composer{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,transparent,#fff 30%);
@@ -132,7 +151,7 @@ h1.big{font-size:32px}
       <span class="srcCount" id="srcCount"></span>
       <button id="send">↑</button>
     </div>
-    <p class="foot">جواب انہی کتب سے آئے گا، پھر بھی حوالہ جانچ لینا بہتر ہے</p>
+    <p class="foot">جواب انہی کتب کی عبارات سے بنے گا، حوالے ساتھ ہوں گے — پھر بھی جانچ لینا بہتر ہے</p>
   </div>
 </div>
 
@@ -140,13 +159,13 @@ h1.big{font-size:32px}
 const CATS=[
  ['تفسیر','📜'],['حدیث','📜'],['شروح حدیث','📖'],['اصول و فقہ','🕌'],
  ['باقی عربی کتب','📚'],['اردو کتب','📘']];
-const SUGGEST={'تفسیر':'آیتِ تطہیر کی تفسیر اہل سنت کی تفاسیر سے',
- 'حدیث':'حدیثِ ثقلین کی تخریج اور درجہ',
- 'شروح حدیث':'شرحِ حدیثِ نیت مرقاۃ المفاتیح سے',
- 'اصول و فقہ':'اجارہ کی شرائط فقہ حنفی کی کتب سے',
- 'باقی عربی کتب':'امام غزالی کے رسائل میں اخلاص کی تعریف',
- 'اردو کتب':'اردو کتب سے سوال کریں',
- 'تمام شعبے':'توسل کے دلائل قرآن و حدیث سے'};
+const SUGGEST={'تفسیر':['آیتِ تطہیر کی تفسیر اہل سنت کی تفاسیر سے','آیتِ وسیلہ ﴿وابتغوا إليه الوسيلة﴾ کی تفسیر','سورہ فاتحہ میں صراطِ مستقیم کی تفسیر'],
+ 'حدیث':['حدیثِ ثقلین کی تخریج اور درجہ','حدیثِ توسلِ نابینا صحابی کی تخریج','حدیثِ نیت کی اہمیت احادیث سے'],
+ 'شروح حدیث':['شرحِ حدیثِ نیت مرقاۃ المفاتیح سے','عمدۃ القاری میں حدیثِ بدء الوحی کی شرح','ارشاد الساری میں کتاب الایمان کی شرح'],
+ 'اصول و فقہ':['اجارہ کی شرائط فقہ حنفی کی کتب سے','الإجارة کی تعریف اور ارکان','مزدور کی اجرت کے احکام فقہ حنفی سے'],
+ 'باقی عربی کتب':['امام غزالی کے رسائل میں اخلاص کی تعریف','توسل کے دلائل کتبِ عقائد سے','شرک کی تعریف اہل سنت کے نزدیک'],
+ 'اردو کتب':['اردو کتب سے سوال کریں'],
+ 'تمام شعبے':['توسل کے دلائل قرآن و حدیث سے','استغاثہ کی شرعی حیثیت','نداۓ یا رسول اللہ ﷺ کے دلائل']};
 let curCat='تمام شعبے',BOOKS=[];
 const SEARCH_API_URL='https://ubaid-raza-research-search.ubaidrazaqadri.workers.dev';
 async function searchApi(q,cat){
@@ -170,8 +189,9 @@ function openCat(c){
  $('catTitle').textContent=c==='تمام شعبے'?'تمام شعبے':'مجموعہ '+c;
  $('srcCount').textContent='📄 ('+count(c)+')';
  $('chat').innerHTML='';
- $('suggest').innerHTML='<button class="sug">'+esc(SUGGEST[c]||'')+'</button>';
- $('suggest').firstChild.onclick=()=>{$('q').value=SUGGEST[c];ask()};
+ const sugs=SUGGEST[c]||[];
+ $('suggest').innerHTML=sugs.map(x=>'<button class="sug">'+esc(x)+'</button>').join('');
+ [...$('suggest').children].forEach((b,i)=>b.onclick=()=>{$('q').value=sugs[i];ask()});
  loadPrompt();renderBooks();switchTab('chat');window.scrollTo(0,0);
 }
 function goHome(){$('catView').classList.add('hidden');$('composer').classList.add('hidden');
@@ -204,41 +224,108 @@ function relevant(q){
   .filter(x=>x.s>0).sort((x,y)=>y.s-x.s);
  return scored.length?scored.slice(0,12).map(x=>x.b):pool.slice(0,12);
 }
+function mdLite(t){
+ const lines=t.split(/\n/);let html='',inList=false;
+ for(let ln of lines){ln=ln.trim();
+  if(!ln){if(inList){html+='</ul>';inList=false}continue}
+  ln=esc(ln).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
+    .replace(/\[(\d{1,2})\]/g,'<span class="cite" data-n="$1">[$1]</span>');
+  if(/^#{1,4}\s/.test(ln)){if(inList){html+='</ul>';inList=false}
+   html+='<h4>'+ln.replace(/^#{1,4}\s/,'')+'</h4>'}
+  else if(/^[-•*]\s/.test(ln)){if(!inList){html+='<ul>';inList=true}
+   html+='<li>'+ln.replace(/^[-•*]\s/,'')+'</li>'}
+  else if(/^\d+[.)]\s/.test(ln)){if(!inList){html+='<ul>';inList=true}
+   html+='<li>'+ln.replace(/^\d+[.)]\s/,'')+'</li>'}
+  else{if(inList){html+='</ul>';inList=false}html+='<p>'+ln+'</p>'}}
+ if(inList)html+='</ul>';return html;
+}
+function highlight(text,q){
+ let out=esc(text);
+ const terms=[...new Set(q.replace(/[؟?،,۔"]/g,' ').split(/\s+/).filter(w=>w.length>2))];
+ for(const w of terms){try{out=out.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','g'),'<mark>$1</mark>')}catch(_){}}
+ return out;
+}
 async function ask(){
  const q=$('q').value.trim();if(!q)return;
- switchTab('chat');
+ switchTab('chat');$('suggest').innerHTML='';
  const u=document.createElement('div');u.className='msg user';u.textContent=q;$('chat').appendChild(u);
  const prompt=localStorage.getItem('catPrompt:'+curCat)||'';
  const bot=document.createElement('div');bot.className='msg bot';
- bot.innerHTML='<h3>تلاش جاری ہے…</h3>';
+ bot.innerHTML='<div class="stage">📚 '+esc(curCat)+' کی کتب میں تلاش جاری ہے<span class="dots"></span></div>';
  $('chat').appendChild(bot);$('q').value='';$('send').classList.remove('ready');
- window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
- let results=null;
- try{results=await searchApi(q,curCat)}catch(_){results=null}
- const books=relevant(q);
+ const scroll=()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+ scroll();
+ let data=null;
+ const stage2=setTimeout(()=>{if(!data)bot.innerHTML=
+  '<div class="stage">✍️ عبارات مل گئیں، جواب ترتیب دیا جا رہا ہے<span class="dots"></span></div>'},6000);
+ try{
+  const r=await fetch(SEARCH_API_URL+'/answer',{method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({q,cat:curCat,prompt})});
+  data=await r.json();
+ }catch(_){data=null}
+ clearTimeout(stage2);
+ const sources=(data&&data.sources)||[];
+ let answer=(data&&data.answer)||'';
+ // split follow-ups
+ let follow=[];
+ const fm=answer.split(/##\s*مزید سوالات/);
+ if(fm.length>1){answer=fm[0].trim();
+  follow=fm[1].split(/\n/).map(x=>x.replace(/^[-•*\d.)\s]+/,'').trim()).filter(x=>x.length>4).slice(0,3);}
+ const bookNames=[...new Set(sources.map(x=>x.title))];
  let html='';
- if(results&&results.length){
-  html='<h3>کتب سے اقتباسات — '+esc(curCat)+'</h3>'+results.map(r=>
-   '<div class="excerpt"><div class="t">'+esc(r.title)+'</div>'+
-   '<div class="s">'+esc(r.category)+' · '+esc(r.subfolder||'')+'</div>'+
-   '<div>'+esc(r.excerpt||'')+'</div>'+
-   (r.drive_url?'<a target="_blank" rel="noopener" href="'+esc(r.drive_url)+'">کتاب کھولیں</a>':'')+
-   '</div>').join('');
+ if(answer){
+  html='<div class="stage">جواب '+sources.length+' عبارات · '+bookNames.length+' کتب سے — '+esc(curCat)+'</div>'+
+   '<div class="ans" id="ansBox"></div>';
+ }else if(sources.length){
+  html='<h3>کتب سے عبارات — '+esc(curCat)+'</h3><p class="stage">AI جواب اس وقت نہ بن سکا، عبارات حاضر ہیں۔</p>';
  }else{
   html='<h3>متعلقہ کتب — '+esc(curCat)+'</h3>'+
-   (books.length?books.map(b=>'<div class="book"><div><div class="t">'+esc(b.t)+'</div>'+
-    '<div class="s">'+esc(b.s)+'</div></div><a target="_blank" rel="noopener" href="'+b.u+'">کھولیں</a></div>').join('')
-    :'<p>اس شعبے میں ابھی کتب شامل نہیں۔</p>');
+   relevant(q).map(b=>'<div class="book"><div><div class="t">'+esc(b.t)+'</div>'+
+   '<div class="s">'+esc(b.s)+'</div></div><a target="_blank" rel="noopener" href="'+b.u+'">کھولیں</a></div>').join('');
  }
- bot.innerHTML=html+'<button class="btn copy">سوال + پرامپٹ کاپی کریں</button>';
+ if(sources.length){
+  html+='<div class="srcpanel"><button class="srcToggle">📖 مصادر ('+bookNames.length+' کتب، '+sources.length+' عبارات) ▾</button>'+
+   '<div class="srcList hidden">'+sources.map(x=>
+   '<div class="src" id="src-'+x.n+'"><div class="t">['+x.n+'] '+esc(x.title)+'</div>'+
+   '<div class="s">'+esc(x.category)+' · '+esc(x.subfolder||'')+'</div>'+
+   '<div class="x">'+highlight(x.excerpt||'',q)+'</div>'+
+   (x.drive_url?'<a target="_blank" rel="noopener" href="'+esc(x.drive_url)+'">کتاب کھولیں</a>':'')+
+   '</div>').join('')+'</div></div>';
+ }
+ if(follow.length)html+='<h4 style="color:var(--green);margin-top:14px">مزید سوالات</h4>'+
+  follow.map(f=>'<button class="fu">'+esc(f)+'</button>').join('');
+ html+='<div class="actrow"><button class="btn copy">جواب + مصادر کاپی کریں</button>'+
+  '<button class="btn gem" style="background:#0b57d0">Gemini میں مزید تحقیق</button></div>';
+ bot.innerHTML=html;
+ // typing reveal
+ if(answer){
+  const box=bot.querySelector('#ansBox');const full=mdLite(answer);
+  const words=answer.split(/(\s+)/);let i=0;
+  const step=Math.max(2,Math.floor(words.length/90));
+  const tick=()=>{i+=step;box.innerHTML=mdLite(words.slice(0,i).join(''));
+   if(i<words.length)setTimeout(tick,28);else{box.innerHTML=full;wireCites()}};
+  const wireCites=()=>{bot.querySelectorAll('.cite').forEach(c=>c.onclick=()=>{
+   const list=bot.querySelector('.srcList');if(list)list.classList.remove('hidden');
+   const el=bot.querySelector('#src-'+c.dataset.n);
+   if(el){el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.style.borderColor='var(--gold)';setTimeout(()=>el.style.borderColor='',1600)}})};
+  tick();
+ }
+ const tg=bot.querySelector('.srcToggle');
+ if(tg)tg.onclick=()=>bot.querySelector('.srcList').classList.toggle('hidden');
+ bot.querySelectorAll('.fu').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;ask()});
+ const copyText=()=> 'سوال: '+q+'\nشعبہ: '+curCat+'\n'+(prompt?'\nپرامپٹ:\n'+prompt+'\n':'')+
+  (answer?'\nجواب:\n'+answer+'\n':'')+
+  '\nمصادر:\n'+sources.map(x=>'['+x.n+'] '+x.title+' ('+x.category+')\n'+(x.excerpt||'')).join('\n\n')+
+  '\n\nہدایت: جواب صرف انہی کتب سے دیں، ہر بات کا حوالہ کتاب کے نام کے ساتھ لکھیں، صفحہ/جلد خود سے نہ بنائیں۔';
  bot.querySelector('.copy').onclick=async e=>{
-  const titles=(results&&results.length)?results.map(r=>'- '+r.title):books.map(b=>'- '+b.t);
-  const excerpts=(results&&results.length)?'\n\nاقتباسات:\n'+results.map(r=>'['+r.title+'] '+(r.excerpt||'')).join('\n'):'';
-  const txt='سوال: '+q+'\n\nشعبہ: '+curCat+'\n\nپرامپٹ:\n'+prompt+
-   '\n\nمتعلقہ کتب:\n'+titles.join('\n')+excerpts+
-   '\n\nہدایت: جواب صرف انہی کتب سے دیں اور ہر بات کا مکمل حوالہ (کتاب، جلد، صفحہ) لکھیں۔';
-  try{await navigator.clipboard.writeText(txt);e.target.textContent='✓ کاپی ہو گیا'}catch(_){}};
- window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+  try{await navigator.clipboard.writeText(copyText());e.target.textContent='✓ کاپی ہو گیا'}catch(_){}};
+ bot.querySelector('.gem').onclick=async e=>{
+  try{await navigator.clipboard.writeText(copyText());
+   e.target.textContent='✓ کاپی ہو گیا — Gemini میں چسپاں کریں'}catch(_){}
+  window.open('https://gemini.google.com/app','_blank')};
+ scroll();
 }
 $('send').onclick=ask;
 $('q').addEventListener('input',e=>$('send').classList.toggle('ready',!!e.target.value.trim()));

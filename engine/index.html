@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عبید رضا القادری ریسرچ انجن</title>
+<meta name="description" content="1374 کتب میں تحقیق — تفسیر، حدیث، شروح حدیث، اصول و فقہ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0d0f;--panel:#17181c;--panel2:#1f2026;--line:#2b2c33;--ink:#f4f1e8;
+--muted:#a7a29a;--green:#0e6b4f;--green2:#12916c;--gold:#c9a227;--gold2:#e6c65c}
+html,body{height:100%}
+body{font-family:"Noto Nastaliq Urdu",serif;background:radial-gradient(900px 520px at 50% -180px,#1d2b24 0%,var(--bg) 60%);
+color:var(--ink);display:flex;flex-direction:column;line-height:2.1}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);
+background:rgba(13,13,15,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+.logo{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+font-size:24px;color:var(--gold2);background:radial-gradient(circle at 35% 30%,#1d5c46,#083d2d 70%);border:2px solid var(--gold)}
+header h1{font-size:19px;line-height:1.7}
+header p{font-size:12.5px;color:var(--muted);line-height:1.6}
+main{flex:1;width:100%;max-width:820px;margin:0 auto;padding:26px 16px 170px}
+.hero{text-align:center;padding:34px 6px 8px}
+.hero .bismillah{font-family:Amiri,serif;color:var(--gold2);font-size:21px}
+.hero h2{font-size:34px;line-height:1.9;margin-top:6px}
+.hero p{color:var(--muted);font-size:15px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0 6px}
+.chip{font-family:inherit;font-size:14.5px;padding:5px 16px;border-radius:999px;cursor:pointer;
+background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.chip.on{background:var(--green);border-color:var(--gold);color:#fff}
+.suggest{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+@media(max-width:560px){.suggest{grid-template-columns:1fr}}
+.sug{text-align:right;font-family:inherit;font-size:15px;line-height:2;color:var(--ink);cursor:pointer;
+background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.sug:hover{border-color:var(--gold)}
+.sug b{color:var(--gold2);display:block;font-size:13px}
+#chat{display:flex;flex-direction:column;gap:16px;margin-top:10px}
+.msg{max-width:92%;padding:12px 18px;border-radius:22px;font-size:16px}
+.msg.user{align-self:flex-start;background:var(--green);color:#fff;border-bottom-right-radius:6px}
+.msg.bot{align-self:stretch;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:22px}
+.msg.bot h3{color:var(--gold2);font-size:16px}
+.book{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#000;
+border:1px solid #24242a;border-radius:16px;padding:8px 14px;margin-top:8px}
+.book .t{font-size:15px;line-height:1.9}
+.book .s{font-size:12px;color:var(--muted);line-height:1.7}
+.book a{flex:none;text-decoration:none;background:var(--panel2);color:var(--gold2);
+border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:13.5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{font-family:inherit;font-size:14px;cursor:pointer;border-radius:999px;padding:4px 16px;
+background:var(--green);color:#fff;border:1px solid var(--gold)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.composer{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(12px + env(safe-area-inset-bottom));
+background:linear-gradient(180deg,transparent,var(--bg) 34%)}
+.composer .inner{max-width:820px;margin:0 auto}
+.panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:20px;
+padding:14px 16px;margin-bottom:10px}
+.panel.open{display:block}
+.panel label{color:var(--gold2);font-size:14px}
+.panel textarea{width:100%;font-family:inherit;font-size:15px;line-height:2;color:var(--ink);
+background:#0c0c0e;border:1px solid var(--line);border-radius:14px;padding:8px 12px;resize:vertical}
+.inputrow{display:flex;align-items:flex-end;gap:8px;background:var(--panel2);
+border:1.5px solid var(--line);border-radius:28px;padding:8px}
+.inputrow:focus-within{border-color:var(--gold)}
+#q{flex:1;font-family:inherit;font-size:16.5px;line-height:1.9;color:var(--ink);background:transparent;
+border:0;outline:0;resize:none;max-height:140px;padding:4px 8px}
+.iconbtn{flex:none;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:20px;
+background:transparent;color:var(--muted);border:1px solid var(--line)}
+#send{background:var(--green);color:#fff;border-color:var(--gold)}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:8px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ع</div>
+  <div>
+    <h1>عبید رضا القادری ریسرچ انجن</h1>
+    <p>1374 کتب · فیضان رضا ریسرچ سینٹر انٹرنیشنل</p>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="hero">
+    <p class="bismillah">بِسْمِ اللّٰہِ الرَّحْمٰنِ الرَّحِیْمِ</p>
+    <h2>آج کیا تحقیق کریں گے؟</h2>
+    <p>شعبہ منتخب کریں، سوال لکھیں — متعلقہ کتب اور حوالے سامنے آ جائیں گے</p>
+    <div class="cats" id="cats"></div>
+    <div class="suggest" id="suggest"></div>
+  </div>
+  <div id="chat"></div>
+</main>
+
+<div class="composer">
+  <div class="inner">
+    <div class="panel" id="panel">
+      <label id="panelLabel">شعبے کا مستقل پرامپٹ</label>
+      <textarea id="catPrompt" rows="4" placeholder="اس شعبے کا پرامپٹ یہاں لکھیں یا چسپاں کریں — یہ ہمیشہ محفوظ رہے گا…"></textarea>
+      <div class="actions">
+        <button class="btn" id="savePrompt">پرامپٹ محفوظ کریں</button>
+        <span class="foot" id="panelHint"></span>
+      </div>
+    </div>
+    <div class="inputrow">
+      <button class="iconbtn" id="plus" title="پرامپٹ">＋</button>
+      <textarea id="q" rows="1" placeholder="اپنا سوال یہاں لکھیں…"></textarea>
+      <button class="iconbtn" id="send" title="بھیجیں">↑</button>
+    </div>
+    <p class="foot">جواب انہی کتب سے، مکمل حوالوں کے ساتھ</p>
+  </div>
+</div>
+
+<script>
+const CATS=['تمام شعبے','تفسیر','حدیث','شروح حدیث','اصول و فقہ','باقی عربی کتب','اردو کتب'];
+const SUGGEST=[
+ ['تفسیر','آیتِ تطہیر کی تفسیر اہل سنت کی تفاسیر سے'],
+ ['حدیث','حدیثِ ثقلین کی تخریج اور درجہ'],
+ ['شروح حدیث','شرحِ حدیثِ نیت مرقاۃ المفاتیح سے'],
+ ['اصول و فقہ','اجارہ کی شرائط فقہ حنفی کی کتب سے']];
+let curCat='تمام شعبے',BOOKS=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+CATS.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===curCat?' on':'');b.textContent=c;
+ b.onclick=()=>{curCat=c;[...$('cats').children].forEach(x=>x.classList.toggle('on',x.textContent===c));loadPrompt()};
+ $('cats').appendChild(b)});
+SUGGEST.forEach(([c,t])=>{const b=document.createElement('button');b.className='sug';
+ b.innerHTML='<b>'+esc(c)+'</b>'+esc(t);
+ b.onclick=()=>{$('q').value=t;[...$('cats').children].find(x=>x.textContent===c).click();ask()};
+ $('suggest').appendChild(b)});
+function loadPrompt(){$('panelLabel').textContent='«'+curCat+'» کا مستقل پرامپٹ';
+ $('catPrompt').value=localStorage.getItem('catPrompt:'+curCat)||''}
+$('plus').onclick=()=>{$('panel').classList.toggle('open');loadPrompt()};
+$('savePrompt').onclick=()=>{localStorage.setItem('catPrompt:'+curCat,$('catPrompt').value);
+ $('panelHint').textContent='✓ محفوظ ہو گیا';};
+fetch('catalog.json').then(r=>r.json()).then(d=>{BOOKS=d}).catch(()=>{});
+function relevant(q){
+ const words=q.replace(/[؟?،,۔]/g,' ').split(/\s+/).filter(w=>w.length>2);
+ const pool=BOOKS.filter(b=>curCat==='تمام شعبے'||b.c===curCat);
+ const scored=pool.map(b=>({b,s:words.reduce((a,w)=>a+(b.t.includes(w)?2:0)+(b.s.includes(w)?1:0),0)}))
+   .filter(x=>x.s>0).sort((x,y)=>y.s-x.s);
+ return (scored.length?scored.slice(0,12).map(x=>x.b):pool.slice(0,12));
+}
+function ask(){
+ const q=$('q').value.trim();if(!q)return;
+ $('hero').style.display='none';
+ const chat=$('chat');
+ const u=document.createElement('div');u.className='msg user';u.textContent=q;chat.appendChild(u);
+ const books=relevant(q);
+ const prompt=localStorage.getItem('catPrompt:'+curCat)||'';
+ const bot=document.createElement('div');bot.className='msg bot';
+ bot.innerHTML='<h3>شعبہ: '+esc(curCat)+' — متعلقہ کتب</h3>'+
+  (books.length?books.map(b=>'<div class="book"><div><div class="t">'+esc(b.t)+'</div>'+
+   '<div class="s">'+esc(b.s)+' · '+b.k+'</div></div>'+
+   '<a target="_blank" rel="noopener" href="'+b.u+'">کھولیں</a></div>').join('')
+   :'<p>اس شعبے میں ابھی کتب شامل نہیں۔</p>')+
+  '<div class="actions"><button class="btn copy">سوال + پرامپٹ کاپی کریں</button></div>';
+ bot.querySelector('.copy').onclick=async e=>{
+  const txt='سوال: '+q+'\n\nشعبہ: '+curCat+'\n\nپرامپٹ:\n'+prompt+
+   '\n\nمتعلقہ کتب:\n'+books.map(b=>'- '+b.t).join('\n')+
+   '\n\nہدایت: جواب صرف انہی کتب سے دیں اور ہر بات کا مکمل حوالہ (کتاب، جلد، صفحہ) لکھیں۔';
+  try{await navigator.clipboard.writeText(txt);e.target.textContent='✓ کاپی ہو گیا'}catch(_){}};
+ chat.appendChild(bot);
+ $('q').value='';window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+$('send').onclick=ask;
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
+loadPrompt();
+</script>
+</body>
+</html>

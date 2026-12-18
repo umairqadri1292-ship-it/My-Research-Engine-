@@ -138,10 +138,10 @@ footer{color:#8f8a80}
   <div class="avatar-ring">ع</div>
   <p class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
   <h1>عبید رضا القادری ریسرچ انجن</h1>
-  <p class="sub">1374 کتب، 26 نوٹ بکس — سوال، پرامپٹ اور تلاش ایک ہی جگہ</p>
+  <p class="sub">تمام NotebookLM نوٹ بکس — ایک ہی جگہ، سوال اور پرامپٹ کے ساتھ</p>
   <div class="stats">
-    <span class="stat"><b>1374</b> کتب</span>
     <span class="stat"><b>26</b> نوٹ بکس</span>
+    <span class="stat"><b>5</b> شعبے</span>
     <span class="stat">فیضان رضا ریسرچ سینٹر انٹرنیشنل</span>
   </div>
 </header>
@@ -171,22 +171,8 @@ footer{color:#8f8a80}
     <p class="hint" style="margin-top:14px">طریقہ: نوٹ بک منتخب کریں، سوال و پرامپٹ لکھیں، «کاپی کریں» دبائیں، پھر «منتخب نوٹ بک کھولیں» دبا کر وہاں چسپاں کر دیں — جواب اسی نوٹ بک کے مصادر سے ملے گا۔</p>
   </section>
 
-  <section class="card" id="libSec">
-    <h2><span class="num">۲</span> کتب خانہ — شعبہ منتخب کریں</h2>
-    <div class="chips" id="catChips"></div>
-    <label class="f" for="catPrompt">اس شعبے کا مستقل پرامپٹ (یہیں محفوظ رہے گا)</label>
-    <textarea id="catPrompt" rows="4" placeholder="اس شعبے کا پرامپٹ یہاں لکھیں یا چسپاں کریں…"></textarea>
-    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-      <button class="btn" id="saveCatPrompt">پرامپٹ محفوظ کریں</button>
-      <button class="btn alt" id="copyCatQ">سوال + شعبے کا پرامپٹ کاپی کریں</button>
-    </div>
-    <p class="hint" id="libHint">کتب کی فہرست لوڈ ہو رہی ہے…</p>
-    <input type="url" id="bookSearch" placeholder="کتاب کا نام تلاش کریں…" style="direction:rtl;text-align:right">
-    <div id="bookGrid" style="margin-top:14px"></div>
-  </section>
-
   <section class="card" id="nbSec">
-    <h2><span class="num">۳</span> تمام نوٹ بکس</h2>
+    <h2><span class="num">۲</span> تمام نوٹ بکس</h2>
     <p class="hint">تلاش کریں یا شعبہ منتخب کریں، پھر نوٹ بک منتخب کر کے اوپر سوال پوچھیں۔</p>
     <input type="url" id="nbSearch" placeholder="تلاش: بخاری، اجارہ، تفسیر، فتاویٰ…" style="text-align:right">
     <div class="chips" id="cats"></div>
@@ -197,7 +183,7 @@ footer{color:#8f8a80}
 </div>
 <nav class="bottomnav">
   <a href="#askSec"><span class="ic">؟</span>سوال</a>
-  <a href="#libSec"><span class="ic">▦</span>کتب خانہ</a>
+  <a href="#nbSec"><span class="ic">▦</span>نوٹ بکس</a>
   <a href="#nbSec" onclick="document.getElementById('nbSearch').focus()"><span class="ic">⌕</span>تلاش</a>
 </nav>
 <footer>
@@ -267,39 +253,6 @@ $("openNb").onclick=function(){
  window.open(NOTEBOOKS[selected].url,"_blank");
 };
 
-// ---- library (Drive catalog) ----
-const CATS=['تمام شعبے','تفسیر','حدیث','شروح حدیث','اصول و فقہ','باقی عربی کتب','اردو کتب'];
-let curCat='تمام شعبے',BOOKS=[];
-const catChips=document.getElementById('catChips'),bookGrid=document.getElementById('bookGrid'),
-      bookSearch=document.getElementById('bookSearch'),catPrompt=document.getElementById('catPrompt'),
-      libHint=document.getElementById('libHint');
-function promptKey(c){return 'catPrompt:'+c}
-function loadCatPrompt(){catPrompt.value=localStorage.getItem(promptKey(curCat))||''}
-CATS.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===curCat?' on':'');b.textContent=c;
- b.onclick=()=>{curCat=c;[...catChips.children].forEach(x=>x.classList.toggle('on',x.textContent===c));loadCatPrompt();renderBooks()};
- catChips.appendChild(b)});
-document.getElementById('saveCatPrompt').onclick=()=>{
- localStorage.setItem(promptKey(curCat),catPrompt.value);
- libHint.textContent='✓ «'+curCat+'» کا پرامپٹ محفوظ ہو گیا۔';};
-document.getElementById('copyCatQ').onclick=async()=>{
- const q=document.getElementById('q').value.trim();
- const txt='سوال: '+q+'\n\nشعبہ: '+curCat+'\n\nپرامپٹ:\n'+catPrompt.value+
-  '\n\nہدایت: جواب صرف اسی شعبے کی کتب سے دیں اور ہر بات کا مکمل حوالہ (کتاب، جلد، صفحہ) لکھیں۔';
- try{await navigator.clipboard.writeText(txt);libHint.textContent='✓ سوال اور شعبے کا پرامپٹ کاپی ہو گیا۔'}
- catch(e){libHint.textContent='کاپی نہیں ہو سکا، متن منتخب کر کے خود کاپی کریں۔'}};
-function renderBooks(){
- const q=bookSearch.value.trim();
- const list=BOOKS.filter(b=>(curCat==='تمام شعبے'||b.c===curCat)&&(!q||b.t.includes(q)||b.s.includes(q)));
- libHint.textContent=curCat==='اردو کتب'?'اردو کتب کا شعبہ تیار ہے، کتب شامل ہوتے ہی یہاں نظر آئیں گی۔':
-   '«'+curCat+'» میں '+list.length+' کتب'+(list.length>200?' (پہلی 200 دکھائی جا رہی ہیں، تلاش سے کم کریں)':'');
- bookGrid.innerHTML=list.slice(0,200).map(b=>
-  '<div class="nb"><h3>'+esc(b.t)+'</h3><div class="row"><span class="badge">'+esc(b.c)+'</span>'+
-  '<span class="badge">'+esc(b.s)+'</span><span class="badge">'+b.k+' · '+b.z+' MB</span>'+
-  '<a class="btn alt" target="_blank" rel="noopener" href="'+b.u+'">کتاب کھولیں</a></div></div>').join('')||
-  '<p class="hint">اس تلاش میں کوئی کتاب نہیں ملی۔</p>';}
-bookSearch.addEventListener('input',renderBooks);
-fetch('catalog.json').then(r=>r.json()).then(d=>{BOOKS=d;loadCatPrompt();renderBooks()})
- .catch(()=>{libHint.textContent='کتب کی فہرست لوڈ نہیں ہو سکی۔'});
 </script>
 </body>
 </html>

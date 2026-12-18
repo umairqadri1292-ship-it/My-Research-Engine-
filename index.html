@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4f3a">
+<title>عبید رضا القادری ریسرچ انجن — NotebookLM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0b4f3a;--green2:#0e6b4f;--green3:#083d2d;--gold:#c9a227;--gold2:#e7cf7a;
+  --bg:#f6f1e7;--card:#ffffff;--ink:#1c2420;--muted:#68736c;--line:#e6dec9;
+  --shadow:0 10px 30px rgba(11,79,58,.10);--radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;
+  line-height:2.15;font-size:16px}
+a{color:var(--green2)}
+/* ---------- header ---------- */
+header{position:relative;overflow:hidden;color:#fff;text-align:center;
+  background:radial-gradient(900px 420px at 50% -120px,#17805f 0%,var(--green) 55%,var(--green3) 100%);
+  padding:44px 18px 34px;border-bottom:5px solid var(--gold)}
+header::before,header::after{content:"۞";position:absolute;top:14px;font-size:26px;color:var(--gold2);opacity:.85}
+header::before{inset-inline-start:18px}header::after{inset-inline-end:18px}
+.bismillah{font-family:"Amiri",serif;font-size:22px;color:var(--gold2);margin:0}
+header h1{margin:2px 0 0;font-size:clamp(28px,7vw,42px);font-weight:700;line-height:1.9}
+header .sub{margin:0;opacity:.94;font-size:clamp(14px,4vw,17px)}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;padding:0 18px;font-size:14px;backdrop-filter:blur(4px)}
+.stat b{color:var(--gold2)}
+/* ---------- layout ---------- */
+.wrap{max-width:920px;margin:0 auto;padding:20px 14px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 20px;margin:18px 0;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;color:var(--green);font-size:23px;line-height:1.9;
+  display:flex;align-items:center;gap:10px}
+.card h2 .num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;
+  font-size:16px;line-height:1;border:2px solid var(--gold)}
+.hint{color:var(--muted);font-size:14px;margin:0 0 10px}
+label.f{display:block;font-weight:700;color:var(--green3);margin-top:14px}
+textarea,input[type=url]{width:100%;padding:10px 16px;font:inherit;font-size:16px;line-height:2;
+  border:2px solid var(--line);border-radius:14px;background:#fffdf7;outline:none;color:var(--ink)}
+textarea:focus,input[type=url]:focus{border-color:var(--green2);background:#fff;
+  box-shadow:0 0 0 4px rgba(14,107,79,.12)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.chip{font:inherit;font-size:14px;cursor:pointer;border:1.5px solid var(--line);background:#fff;
+  border-radius:999px;padding:0 16px;line-height:2.1;color:var(--green3);transition:.15s}
+.chip:hover,.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.src{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.src label{border:1.5px solid var(--line);border-radius:999px;padding:0 16px;cursor:pointer;
+  background:#fff;font-size:15px;line-height:2.1;user-select:none}
+.src input{accent-color:var(--green);width:17px;height:17px;vertical-align:middle}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{font:inherit;font-size:17px;font-weight:700;cursor:pointer;border-radius:14px;
+  padding:4px 30px;line-height:2.1;border:2px solid var(--green);
+  background:linear-gradient(180deg,var(--green2),var(--green));color:#fff;
+  box-shadow:0 6px 16px rgba(11,79,58,.25);transition:.15s}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--green);box-shadow:none}
+@media(max-width:560px){.row .btn{flex:1 1 100%}}
+#answer{display:none;margin-top:18px;background:#fbf7ec;border:1.5px dashed var(--gold);
+  border-radius:14px;padding:16px 20px;white-space:pre-wrap;line-height:2.2}
+#answer h3{margin:0 0 4px;color:var(--green);font-size:19px}
+ul{margin:4px 0;padding-inline-start:24px}
+li{margin:2px 0}
+.lib h3{color:var(--green);margin:16px 0 0;font-size:19px;line-height:1.9}
+.lib h3:first-child{margin-top:4px}
+.badge{display:inline-block;background:#eef5f1;color:var(--green);border:1px solid #cfe4d8;
+  border-radius:999px;padding:0 12px;font-size:13px;line-height:2;margin-inline-start:8px;vertical-align:middle}
+#links li{word-break:break-all}
+#links button{font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--line);
+  background:#fff;border-radius:999px;padding:0 12px;line-height:1.9;color:#a33}
+.nb{border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;margin:12px 0;background:#fffdf7}
+.nb.sel{border-color:var(--gold);background:#fbf3da;box-shadow:0 6px 18px rgba(201,162,39,.18)}
+.nb h3{margin:0;color:var(--green3);font-size:18px;line-height:1.95}
+.nb .row{margin-top:8px}.nb .btn{font-size:15px;padding:0 22px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:14px 10px 34px}
+footer .orn{color:var(--gold);font-size:18px}
+</style>
+</head>
+<body>
+<header>
+  <p class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+  <h1>عبید رضا القادری ریسرچ انجن</h1>
+  <p class="sub">تمام NotebookLM نوٹ بکس — ایک ہی جگہ، سوال اور پرامپٹ کے ساتھ</p>
+  <div class="stats">
+    <span class="stat"><b>26</b> نوٹ بکس</span>
+    <span class="stat"><b>5</b> شعبے</span>
+    <span class="stat">فیضان رضا ریسرچ سینٹر انٹرنیشنل</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="card">
+    <h2><span class="num">۱</span> سوال پوچھیں</h2>
+    <p class="hint">اپنا سوال لکھیں، اور پرامپٹ میں بتائیں کہ جواب کس انداز میں دیا جائے۔</p>
+
+    <label class="f" for="question">آپ کا سوال</label>
+    <textarea id="question" rows="3" placeholder="مثلاً: اوور ٹائم کی اجرت کا شرعی حکم کیا ہے؟"></textarea>
+    <div class="chips" id="samples"></div>
+
+    <label class="f" for="prompt">پرامپٹ — جواب کس طرح دیا جائے</label>
+    <textarea id="prompt" rows="4" placeholder="مثلاً: جواب مقالے کے انداز میں ہو، پہلے قرآن و حدیث، پھر فقہاء کے اقوال، آخر میں نتیجہ، ہر بات کا مکمل حوالہ ہو۔"></textarea>
+    <div class="chips" id="presets"></div>
+
+    <label class="f">منتخب نوٹ بک</label>
+    <div id="selected" style="border:2px solid var(--gold);background:#fbf7ec;border-radius:14px;padding:6px 16px">نیچے سے کوئی نوٹ بک منتخب کریں، یا تلاش کر کے منتخب کریں۔</div>
+
+    <div class="row">
+      <button class="btn" id="ask">سوال و پرامپٹ کاپی کریں</button>
+      <button class="btn alt" id="openNb">منتخب نوٹ بک کھولیں</button>
+    </div>
+    <div id="answer"></div>
+    <p class="hint" style="margin-top:14px">طریقہ: نوٹ بک منتخب کریں، سوال و پرامپٹ لکھیں، «کاپی کریں» دبائیں، پھر «منتخب نوٹ بک کھولیں» دبا کر وہاں چسپاں کر دیں — جواب اسی نوٹ بک کے مصادر سے ملے گا۔</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۲</span> تمام نوٹ بکس</h2>
+    <p class="hint">تلاش کریں یا شعبہ منتخب کریں، پھر نوٹ بک منتخب کر کے اوپر سوال پوچھیں۔</p>
+    <input type="url" id="nbSearch" placeholder="تلاش: بخاری، اجارہ، تفسیر، فتاویٰ…" style="text-align:right">
+    <div class="chips" id="cats"></div>
+    <div id="nbGrid"></div>
+  </section>
+
+  <section class="card lib">
+    <h2><span class="num">۳</span> مقالہ و کتاب</h2>
+    <h3>اسلامی فقہ کی روشنی میں اوقاتِ کار اور ملازمت کے شرعی حقوق و فرائض <span class="badge">مقالہ</span></h3>
+    <ul><li>اجارہ اور ملازمت کا شرعی تصور</li><li>اوقاتِ کار، اوور ٹائم اور آرام کے احکام</li><li>اجیر و آجر کے حقوق و فرائض</li><li>ریموٹ ورک، ہڑتال، پنشن و گریجویٹی</li></ul>
+    <h3>توسل، ندا اور استغاثہ <span class="badge">کتاب</span></h3>
+    <ul><li>توحید و شرک کی حقیقت</li><li>توسل، استغاثہ، شفاعت کے دلائل</li><li>اعتراضات و جوابات</li></ul>
+  </section>
+
+</div>
+<footer>
+  <div class="orn">۞ ۞ ۞</div>
+  فیضان رضا ریسرچ سینٹر انٹرنیشنل
+</footer>
+
+<script>
+"use strict";
+var NOTEBOOKS=[{"cat": "تفسیر", "title": "تفسیر آلوسی روح المعانی، تفسیر رازی، روح البیان — تفسیر جلالین، نسفی، بیضاوی", "url": "https://notebooklm.google.com/notebook/80f9d200-aeff-4849-a671-465ee223fa81?authuser=1"}, {"cat": "تفسیر", "title": "مجموعہ کتب تفاسیر", "url": "https://notebooklm.google.com/notebook/a3084a27-c049-4515-a23e-2b87c3ea9627?authuser=1"}, {"cat": "تفسیر", "title": "تفسیر طبری، تفسیر فتح القدیر للشوکانی", "url": "https://notebooklm.google.com/notebook/afe60fe3-6fda-439a-9bd2-27da7a32f563?authuser=1"}, {"cat": "تفسیر", "title": "تفسیر ابن کثیر، تفسیر کشاف", "url": "https://notebooklm.google.com/notebook/8fce9b2b-446a-411e-b5a4-cb178b20bac8?authuser=1"}, {"cat": "حدیث و شروحات", "title": "صحاح ستہ مکمل", "url": "https://notebooklm.google.com/notebook/ecf45c53-8ca2-4135-b465-7fe63381d2cc?authuser=1"}, {"cat": "حدیث و شروحات", "title": "مجموعہ کتب احادیث", "url": "https://notebooklm.google.com/notebook/b801b997-b3d3-4fa4-a8ec-af010c199b93?authuser=1"}, {"cat": "حدیث و شروحات", "title": "جامع الاحادیث و صغیر و کبیر السیوطی", "url": "https://notebooklm.google.com/notebook/58188577-5db7-4381-99df-ef049ca51d89?authuser=1"}, {"cat": "حدیث و شروحات", "title": "مجموعہ کتب مسانید", "url": "https://notebooklm.google.com/notebook/800ce705-94f9-4bf1-85fc-2dd1443bd1c8?authuser=1"}, {"cat": "حدیث و شروحات", "title": "مجموعہ شروحات صحیح البخاری", "url": "https://notebooklm.google.com/notebook/91f4a7cb-e708-4dfd-bbb7-2d13df74c32d?authuser=1"}, {"cat": "حدیث و شروحات", "title": "عمدۃ القاری شرح صحیح البخاری، شرح سنن ابی داؤد للعینی", "url": "https://notebooklm.google.com/notebook/ebf7373f-4d98-4830-b78d-14a61f6a0fbc?authuser=1"}, {"cat": "حدیث و شروحات", "title": "لمعات التنقیح، مرقاۃ المفاتیح شرح مشکاۃ المصابیح", "url": "https://notebooklm.google.com/notebook/b50146b1-b910-49e2-82b7-553f0dc27d19?authuser=1"}, {"cat": "حدیث و شروحات", "title": "مجموعہ شروحات کتب احادیث", "url": "https://notebooklm.google.com/notebook/a1617e74-9c53-4f21-ace4-1ea2b8955878?authuser=1"}, {"cat": "اصول حدیث و رجال", "title": "مجموعہ اصول حدیث کتب", "url": "https://notebooklm.google.com/notebook/7f0c2afd-9fed-43fd-9385-2f6b01186659?authuser=1"}, {"cat": "اصول حدیث و رجال", "title": "جرح و تعدیل و اسماء الرجال کتب", "url": "https://notebooklm.google.com/notebook/7e886bac-7127-4ca7-9409-206bc199b3b5?authuser=1"}, {"cat": "اصول حدیث و رجال", "title": "معرفت اصحاب رسول ﷺ", "url": "https://notebooklm.google.com/notebook/557c7918-9888-48b3-b6d4-98253d0e74ca?authuser=1"}, {"cat": "فقہ حنفی", "title": "کتب اصول فقہ", "url": "https://notebooklm.google.com/notebook/d7a993f1-9b51-476d-abd5-d649634612fb?authuser=1"}, {"cat": "فقہ حنفی", "title": "متون فقہ حنفی", "url": "https://notebooklm.google.com/notebook/4647d740-75bd-4817-9972-af992221d5f5?authuser=1"}, {"cat": "فقہ حنفی", "title": "ظاہر الروایہ", "url": "https://notebooklm.google.com/notebook/dbabc4f6-47a2-4843-8794-a5a6e6c4cbce?authuser=1"}, {"cat": "فقہ حنفی", "title": "مجموعہ شروحات فقہ حنفی", "url": "https://notebooklm.google.com/notebook/e0190f23-6941-44e8-bbbd-25a9401fa377?authuser=1"}, {"cat": "فقہ حنفی", "title": "مجموعہ فتاوی فقہ حنفی", "url": "https://notebooklm.google.com/notebook/e9a2ce4f-ffd2-4f19-9d71-15a08133d7b7?authuser=1"}, {"cat": "فقہ حنفی", "title": "المبسوط للسرخسی، بدائع الصنائع، فتح القدیر شرح الہدایہ", "url": "https://notebooklm.google.com/notebook/184eb702-2fc0-4a25-8f8d-3d8593456d89?authuser=1"}, {"cat": "فقہ حنفی", "title": "مجموعہ فقہ حنفی", "url": "https://notebooklm.google.com/notebook/e91c6976-5104-4e09-b1c5-3d1935c3f54a?authuser=1"}, {"cat": "سیرت، تاریخ و لغت", "title": "مجموعہ کتب سیرت مصطفی ﷺ", "url": "https://notebooklm.google.com/notebook/c83ce824-57e1-455b-a29b-233c218d7ed1?authuser=1"}, {"cat": "سیرت، تاریخ و لغت", "title": "مجموعہ کتب تاریخ", "url": "https://notebooklm.google.com/notebook/303984cf-8aa1-470b-9941-7a115cabedfe?authuser=1"}, {"cat": "سیرت، تاریخ و لغت", "title": "مجموعہ کتب لغت", "url": "https://notebooklm.google.com/notebook/ca3e9649-24d3-4423-92a6-4dac4b67cf2b?authuser=1"}, {"cat": "سیرت، تاریخ و لغت", "title": "کتب لغت: لسان العرب، تاج العروس", "url": "https://notebooklm.google.com/notebook/f415f26e-ed63-479d-bbe5-9776aa9bbfe3?authuser=1"}];
+var PRESETS=[
+ ["مقالہ انداز","جواب مقالے کے انداز میں ہو: تمہید، قرآن و حدیث کے دلائل، فقہاء کے اقوال، تجزیہ اور نتیجہ۔ ہر حوالہ مکمل ہو: کتاب، جلد، باب، صفحہ، مکتبہ، شہر۔"],
+ ["مختصر جواب","جواب مختصر اور واضح ہو، صرف اصل حکم اور ایک دو مضبوط دلائل، آخر میں خلاصہ۔"],
+ ["دلائل کی ترتیب","پہلے قرآن، پھر حدیث، پھر اجماع و قیاس، پھر فقہاء کی عبارات اصل عربی کے ساتھ اور اردو ترجمہ۔"],
+ ["اعتراض و جواب","پہلے مخالف کا اعتراض اس کے الفاظ میں، پھر اس کا مفصل علمی جواب دلائل کے ساتھ۔"],
+ ["صرف مصادر سے","جواب صرف اس نوٹ بک کے مصادر سے دیا جائے، باہر سے کوئی بات شامل نہ ہو، اور جہاں مواد نہ ملے وہاں صاف لکھا جائے۔"]
+];
+var SAMPLES=["اوور ٹائم کی اجرت کا شرعی حکم کیا ہے؟","توسل کی شرعی حیثیت کیا ہے؟","اجیر خاص اور اجیر مشترک میں کیا فرق ہے؟"];
+function $(id){return document.getElementById(id)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var selected=null,cat="سب";
+SAMPLES.forEach(function(q){var b=document.createElement("button");b.className="chip";b.textContent=q;
+ b.onclick=function(){$("question").value=q;$("question").focus()};$("samples").appendChild(b)});
+PRESETS.forEach(function(p){var b=document.createElement("button");b.className="chip";b.textContent=p[0];
+ b.onclick=function(){$("prompt").value=p[1];
+  var c=$("presets").children;for(var i=0;i<c.length;i++)c[i].classList.remove("on");b.classList.add("on")};
+ $("presets").appendChild(b)});
+var cats=["سب"];NOTEBOOKS.forEach(function(n){if(cats.indexOf(n.cat)<0)cats.push(n.cat)});
+cats.forEach(function(c){var b=document.createElement("button");b.className="chip"+(c==="سب"?" on":"");b.textContent=c;
+ b.onclick=function(){cat=c;var ch=$("cats").children;for(var i=0;i<ch.length;i++)ch[i].classList.toggle("on",ch[i].textContent===c);render()};
+ $("cats").appendChild(b)});
+function render(){
+ var term=$("nbSearch").value.trim();
+ var items=NOTEBOOKS.filter(function(n){return (cat==="سب"||n.cat===cat)&&(!term||n.title.indexOf(term)>-1||n.cat.indexOf(term)>-1)});
+ $("nbGrid").innerHTML=items.length?items.map(function(n){
+   var i=NOTEBOOKS.indexOf(n);
+   return '<article class="nb'+(selected===i?" sel":"")+'"><h3>'+esc(n.title)+'<span class="badge">'+esc(n.cat)+'</span></h3>'+
+   '<div class="row"><button class="btn" data-sel="'+i+'">منتخب کریں</button>'+
+   '<a class="btn alt" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="'+esc(n.url)+'">نوٹ بک کھولیں</a></div></article>';
+ }).join(""):'<p class="hint">اس تلاش کی کوئی نوٹ بک نہیں ملی۔</p>';
+ var btns=$("nbGrid").querySelectorAll("[data-sel]");
+ for(var i=0;i<btns.length;i++)btns[i].onclick=function(){select(+this.getAttribute("data-sel"))};
+}
+function select(i){selected=i;var n=NOTEBOOKS[i];
+ $("selected").innerHTML="<b>"+esc(n.title)+"</b> <span class='badge'>"+esc(n.cat)+"</span>";
+ render();window.scrollTo({top:0,behavior:"smooth"});$("question").focus();}
+$("nbSearch").addEventListener("input",render);render();
+function combined(){
+ var q=$("question").value.trim(),p=$("prompt").value.trim();
+ var n=selected!==null?NOTEBOOKS[selected]:null;
+ return (p?p+"\n\n":"")+"سوال: "+q+
+  "\n\nجواب صرف اس نوٹ بک کے مصادر کی بنیاد پر دیا جائے"+(n?" ("+n.title+")":"")+
+  "، ہر بات کا حوالہ کتاب، جلد، باب اور صفحے کے ساتھ ہو، اور جہاں مصادر میں مواد نہ ملے وہاں صاف لکھا جائے۔";
+}
+$("ask").onclick=function(){
+ var box=$("answer");box.style.display="block";
+ if(!$("question").value.trim()){box.innerHTML="<h3>پہلے اپنا سوال لکھیں۔</h3>";return}
+ if(selected===null){box.innerHTML="<h3>پہلے نیچے سے ایک نوٹ بک منتخب کریں۔</h3>";return}
+ var text=combined();
+ function done(){box.innerHTML="<h3>کاپی ہو گیا</h3>اب «منتخب نوٹ بک کھولیں» دبائیں اور وہاں یہ متن چسپاں کر دیں:\n\n"+esc(text)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(text).then(done,function(){window.prompt("یہ متن کاپی کر لیں:",text);done()});
+ }else{window.prompt("یہ متن کاپی کر لیں:",text);done()}
+};
+$("openNb").onclick=function(){
+ if(selected===null){alert("پہلے نیچے سے ایک نوٹ بک منتخب کریں۔");return}
+ window.open(NOTEBOOKS[selected].url,"_blank");
+};
+</script>
+</body>
+</html>

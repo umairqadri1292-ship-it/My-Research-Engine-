@@ -45,6 +45,10 @@ background:var(--soft);border:0;border-radius:20px;padding:12px 18px;margin-top:
 .book{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
 .book .t{font-size:16px;line-height:1.9}.book .s{font-size:12.5px;color:var(--muted)}
 .book a{flex:none;text-decoration:none;color:var(--blue2);font-size:14.5px}
+.excerpt{font-size:15px;line-height:2.1;color:#333;border-bottom:1px solid var(--line);padding:8px 0}
+.excerpt .t{font-size:16px;color:var(--green);line-height:1.9}
+.excerpt .s{font-size:12.5px;color:var(--muted)}
+.excerpt a{color:var(--blue2);text-decoration:none;font-size:14px}
 .btn{font-family:inherit;font-size:14.5px;cursor:pointer;border-radius:999px;padding:3px 16px;
 background:var(--green);color:#fff;border:0;margin-top:10px}
 textarea.prompt{width:100%;font-family:inherit;font-size:16px;line-height:2;border:1px solid var(--line);
@@ -144,6 +148,12 @@ const SUGGEST={'تفسیر':'آیتِ تطہیر کی تفسیر اہل سنت �
  'اردو کتب':'اردو کتب سے سوال کریں',
  'تمام شعبے':'توسل کے دلائل قرآن و حدیث سے'};
 let curCat='تمام شعبے',BOOKS=[];
+const SEARCH_API_URL='https://ubaid-raza-research-search.ubaidrazaqadri.workers.dev';
+async function searchApi(q,cat){
+ const u=SEARCH_API_URL+'/search?q='+encodeURIComponent(q)+'&cat='+encodeURIComponent(cat)+'&limit=12';
+ const r=await fetch(u);if(!r.ok)throw new Error('search api '+r.status);
+ const d=await r.json();return d.results||[];
+}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const count=c=>BOOKS.filter(b=>c==='تمام شعبے'||b.c===c).length;
@@ -194,23 +204,40 @@ function relevant(q){
   .filter(x=>x.s>0).sort((x,y)=>y.s-x.s);
  return scored.length?scored.slice(0,12).map(x=>x.b):pool.slice(0,12);
 }
-function ask(){
+async function ask(){
  const q=$('q').value.trim();if(!q)return;
  switchTab('chat');
  const u=document.createElement('div');u.className='msg user';u.textContent=q;$('chat').appendChild(u);
- const books=relevant(q),prompt=localStorage.getItem('catPrompt:'+curCat)||'';
+ const prompt=localStorage.getItem('catPrompt:'+curCat)||'';
  const bot=document.createElement('div');bot.className='msg bot';
- bot.innerHTML='<h3>متعلقہ کتب — '+esc(curCat)+'</h3>'+
-  (books.length?books.map(b=>'<div class="book"><div><div class="t">'+esc(b.t)+'</div>'+
-   '<div class="s">'+esc(b.s)+'</div></div><a target="_blank" rel="noopener" href="'+b.u+'">کھولیں</a></div>').join('')
-   :'<p>اس شعبے میں ابھی کتب شامل نہیں۔</p>')+
-  '<button class="btn copy">سوال + پرامپٹ کاپی کریں</button>';
+ bot.innerHTML='<h3>تلاش جاری ہے…</h3>';
+ $('chat').appendChild(bot);$('q').value='';$('send').classList.remove('ready');
+ window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+ let results=null;
+ try{results=await searchApi(q,curCat)}catch(_){results=null}
+ const books=relevant(q);
+ let html='';
+ if(results&&results.length){
+  html='<h3>کتب سے اقتباسات — '+esc(curCat)+'</h3>'+results.map(r=>
+   '<div class="excerpt"><div class="t">'+esc(r.title)+'</div>'+
+   '<div class="s">'+esc(r.category)+' · '+esc(r.subfolder||'')+'</div>'+
+   '<div>'+esc(r.excerpt||'')+'</div>'+
+   (r.drive_url?'<a target="_blank" rel="noopener" href="'+esc(r.drive_url)+'">کتاب کھولیں</a>':'')+
+   '</div>').join('');
+ }else{
+  html='<h3>متعلقہ کتب — '+esc(curCat)+'</h3>'+
+   (books.length?books.map(b=>'<div class="book"><div><div class="t">'+esc(b.t)+'</div>'+
+    '<div class="s">'+esc(b.s)+'</div></div><a target="_blank" rel="noopener" href="'+b.u+'">کھولیں</a></div>').join('')
+    :'<p>اس شعبے میں ابھی کتب شامل نہیں۔</p>');
+ }
+ bot.innerHTML=html+'<button class="btn copy">سوال + پرامپٹ کاپی کریں</button>';
  bot.querySelector('.copy').onclick=async e=>{
+  const titles=(results&&results.length)?results.map(r=>'- '+r.title):books.map(b=>'- '+b.t);
+  const excerpts=(results&&results.length)?'\n\nاقتباسات:\n'+results.map(r=>'['+r.title+'] '+(r.excerpt||'')).join('\n'):'';
   const txt='سوال: '+q+'\n\nشعبہ: '+curCat+'\n\nپرامپٹ:\n'+prompt+
-   '\n\nمتعلقہ کتب:\n'+books.map(b=>'- '+b.t).join('\n')+
+   '\n\nمتعلقہ کتب:\n'+titles.join('\n')+excerpts+
    '\n\nہدایت: جواب صرف انہی کتب سے دیں اور ہر بات کا مکمل حوالہ (کتاب، جلد، صفحہ) لکھیں۔';
   try{await navigator.clipboard.writeText(txt);e.target.textContent='✓ کاپی ہو گیا'}catch(_){}};
- $('chat').appendChild(bot);$('q').value='';$('send').classList.remove('ready');
  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
 }
 $('send').onclick=ask;

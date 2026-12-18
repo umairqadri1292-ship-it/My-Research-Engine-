@@ -82,6 +82,22 @@ li{margin:2px 0}
 .nb .row{margin-top:8px}.nb .btn{font-size:15px;padding:0 22px}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:14px 10px 34px}
 footer .orn{color:var(--gold);font-size:18px}
+
+/* app-style polish */
+body{padding-bottom:76px}
+header{border-radius:0 0 28px 28px;box-shadow:0 14px 34px rgba(8,61,45,.28)}
+.wrap{padding-top:6px}
+.card{border-radius:24px}
+#nbGrid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:640px){#nbGrid{grid-template-columns:1fr 1fr;gap:0 14px}}
+.nb{border-radius:20px;box-shadow:0 6px 18px rgba(11,79,58,.07);background:linear-gradient(180deg,#fff,#fffdf7)}
+.nb h3{min-height:76px}
+.bottomnav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;
+ display:flex;justify-content:space-around;background:rgba(8,61,45,.96);border:1.5px solid var(--gold);
+ border-radius:22px;padding:6px 8px;box-shadow:0 16px 36px rgba(0,0,0,.28);backdrop-filter:blur(8px)}
+.bottomnav a{color:#fff;text-decoration:none;text-align:center;font-size:14px;line-height:1.7;flex:1}
+.bottomnav .ic{display:block;font-size:20px;color:var(--gold2);line-height:1.3}
+.chips{position:sticky;top:0;background:var(--card);padding:8px 0;z-index:5}
 </style>
 </head>
 <body>
@@ -98,7 +114,7 @@ footer .orn{color:var(--gold);font-size:18px}
 
 <div class="wrap">
 
-  <section class="card">
+  <section class="card" id="askSec">
     <h2><span class="num">۱</span> سوال پوچھیں</h2>
     <p class="hint">اپنا سوال لکھیں، اور پرامپٹ میں بتائیں کہ جواب کس انداز میں دیا جائے۔</p>
 
@@ -121,7 +137,7 @@ footer .orn{color:var(--gold);font-size:18px}
     <p class="hint" style="margin-top:14px">طریقہ: نوٹ بک منتخب کریں، سوال و پرامپٹ لکھیں، «کاپی کریں» دبائیں، پھر «منتخب نوٹ بک کھولیں» دبا کر وہاں چسپاں کر دیں — جواب اسی نوٹ بک کے مصادر سے ملے گا۔</p>
   </section>
 
-  <section class="card">
+  <section class="card" id="nbSec">
     <h2><span class="num">۲</span> تمام نوٹ بکس</h2>
     <p class="hint">تلاش کریں یا شعبہ منتخب کریں، پھر نوٹ بک منتخب کر کے اوپر سوال پوچھیں۔</p>
     <input type="url" id="nbSearch" placeholder="تلاش: بخاری، اجارہ، تفسیر، فتاویٰ…" style="text-align:right">
@@ -129,15 +145,13 @@ footer .orn{color:var(--gold);font-size:18px}
     <div id="nbGrid"></div>
   </section>
 
-  <section class="card lib">
-    <h2><span class="num">۳</span> مقالہ و کتاب</h2>
-    <h3>اسلامی فقہ کی روشنی میں اوقاتِ کار اور ملازمت کے شرعی حقوق و فرائض <span class="badge">مقالہ</span></h3>
-    <ul><li>اجارہ اور ملازمت کا شرعی تصور</li><li>اوقاتِ کار، اوور ٹائم اور آرام کے احکام</li><li>اجیر و آجر کے حقوق و فرائض</li><li>ریموٹ ورک، ہڑتال، پنشن و گریجویٹی</li></ul>
-    <h3>توسل، ندا اور استغاثہ <span class="badge">کتاب</span></h3>
-    <ul><li>توحید و شرک کی حقیقت</li><li>توسل، استغاثہ، شفاعت کے دلائل</li><li>اعتراضات و جوابات</li></ul>
-  </section>
 
 </div>
+<nav class="bottomnav">
+  <a href="#askSec"><span class="ic">؟</span>سوال</a>
+  <a href="#nbSec"><span class="ic">▦</span>نوٹ بکس</a>
+  <a href="#nbSec" onclick="document.getElementById('nbSearch').focus()"><span class="ic">⌕</span>تلاش</a>
+</nav>
 <footer>
   <div class="orn">۞ ۞ ۞</div>
   فیضان رضا ریسرچ سینٹر انٹرنیشنل

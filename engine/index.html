@@ -75,6 +75,17 @@ border-radius:30px;box-shadow:0 8px 28px rgba(0,0,0,.10);padding:10px}
   <section id="homeView">
     <h1 class="big">میری کتب</h1>
     <button class="newbtn" id="allBtn">＋ تمام شعبوں سے سوال کریں</button>
+    <button class="newbtn" id="manualBtn" style="background:#e8f0fe">＋ کتاب خود شامل کریں</button>
+    <div id="manualForm" class="hidden" style="border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:14px">
+      <input id="mTitle" placeholder="کتاب کا نام" style="width:100%;font-family:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-bottom:8px">
+      <select id="mCat" style="width:100%;font-family:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-bottom:8px">
+        <option>تفسیر</option><option>حدیث</option><option>شروح حدیث</option>
+        <option>اصول و فقہ</option><option>باقی عربی کتب</option><option>اردو کتب</option>
+      </select>
+      <input id="mUrl" placeholder="کتاب کا لنک (Drive / PDF / EPUB)" style="width:100%;font-family:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-bottom:8px">
+      <button class="btn" id="manualAdd">کتاب شامل کریں</button>
+      <span id="manualHint" style="color:var(--green)"></span>
+    </div>
     <div id="catList"></div>
     <p class="foot" style="margin-top:18px">عبید رضا القادری ریسرچ انجن · فیضان رضا ریسرچ سینٹر انٹرنیشنل</p>
   </section>
@@ -197,7 +208,18 @@ function ask(){
 $('send').onclick=ask;
 $('q').addEventListener('input',e=>$('send').classList.toggle('ready',!!e.target.value.trim()));
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
-fetch('catalog.json').then(r=>r.json()).then(d=>{BOOKS=d;renderHome()}).catch(()=>renderHome());
+
+// manual add
+function manualBooks(){try{return JSON.parse(localStorage.getItem('manualBooks')||'[]')}catch(_){return[]}}
+$('manualBtn').onclick=()=>$('manualForm').classList.toggle('hidden');
+$('manualAdd').onclick=()=>{
+ const t=$('mTitle').value.trim(),u=$('mUrl').value.trim(),c=$('mCat').value;
+ if(!t||!u){$('manualHint').textContent=' نام اور لنک دونوں لکھیں';return}
+ const arr=manualBooks();arr.push({t,c,s:'خود شامل کردہ',k:'LINK',z:0,u});
+ localStorage.setItem('manualBooks',JSON.stringify(arr));
+ BOOKS=BOOKS.concat(arr.slice(-1));renderHome();
+ $('manualHint').textContent=' ✓ کتاب شامل ہو گئی';$('mTitle').value='';$('mUrl').value='';};
+fetch('catalog.json').then(r=>r.json()).then(d=>{BOOKS=d.concat(manualBooks());renderHome()}).catch(()=>renderHome());
 </script>
 </body>
 </html>

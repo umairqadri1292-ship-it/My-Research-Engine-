@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عبید رضا القادری کتاب کمپوزر</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0a0c;color:#f5efe0;font-family:'Noto Nastaliq Urdu',serif;line-height:2}
+header{text-align:center;padding:28px 16px 10px}.logo{width:84px;height:84px;border-radius:50%;border:3px solid #c9a227;margin:auto;display:flex;align-items:center;justify-content:center;font-size:34px;background:#151310;color:#c9a227}
+h1{margin:8px 0 0;font-size:30px;color:#e8c766}.sub{color:#bdb29a;font-size:15px}
+main{max-width:900px;margin:auto;padding:14px}
+.card{background:#151310;border:1px solid #332b18;border-radius:18px;padding:18px;margin:14px 0}
+label{display:block;color:#e8c766;margin-top:10px}
+input,textarea,select{width:100%;background:#0f0e0b;color:#fff;border:1px solid #443a20;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;line-height:2}
+textarea{min-height:220px}
+button{background:#c9a227;color:#111;border:0;border-radius:999px;padding:10px 22px;font-family:inherit;font-size:17px;font-weight:700;margin:6px 4px;cursor:pointer}
+button.ghost{background:#241f14;color:#e8c766;border:1px solid #c9a227}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.hint{color:#bdb29a;font-size:14px}
+/* book preview */
+#book{display:none}
+.page{background:#fffdf4;color:#111;max-width:760px;margin:18px auto;padding:56px 52px;min-height:980px;box-shadow:0 8px 40px #000;position:relative}
+.frame{border:2px solid #c9a227;outline:1px solid #e8c766;outline-offset:6px;min-height:860px;padding:36px 24px;text-align:center;background:#fdf6df}
+.sher{font-size:20px;line-height:2.6}
+.btitle{font-size:44px;font-weight:700;line-height:1.9;margin:70px 0 20px}
+.author{font-size:24px;margin:30px 0}
+.pesh{margin-top:120px;font-size:22px;color:#7a5b00}
+.rights{text-align:right;font-size:18px}.rights .r{display:flex;gap:14px}.rights b{min-width:130px}
+.iltimas{border:2px solid #b03a2e;border-radius:14px;padding:16px;margin-top:36px;text-align:center}
+.iltimas h3{color:#b03a2e;margin:0}
+.intisab{text-align:center;font-size:21px;line-height:2.7}
+.toc div{display:flex;justify-content:space-between;border-bottom:1px dotted #999}
+.body p{text-align:justify;font-size:19px;line-height:2.5;margin:0 0 10px}
+.body h2{text-align:center;color:#8b0000;font-size:28px}
+.body h3{color:#8b0000;font-size:23px}
+.ar{font-family:'Amiri Quran',serif;font-size:24px}
+.verse{text-align:center;font-size:21px}
+.fn{border-top:1.5px solid #111;margin-top:28px;padding-top:8px;font-size:15px;text-align:right}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:8px;text-align:center}
+.pnum{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#666}
+@media print{body{background:#fff}header,main .card,.noprint{display:none!important}#book{display:block!important}.page{box-shadow:none;margin:0;page-break-after:always;min-height:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ع</div>
+<h1>کتاب کمپوزر</h1>
+<div class="sub">فیضان رضا ریسرچ سینٹر انٹرنیشنل — مفت، بغیر کریڈٹ</div>
+</header>
+<main>
+<div class="card">
+<h2>📖 کتاب کی معلومات</h2>
+<div class="row">
+<div><label>کتاب کا نام</label><input id="title" placeholder="مثلاً شان حبیب الرحمن"></div>
+<div><label>مصنف کا نام</label><input id="author" placeholder="مصنف کا نام"></div>
+<div><label>ناشر / مکتبہ</label><input id="publisher" placeholder="اصل مکتبہ"></div>
+<div><label>رابطہ نمبر (التماس کے نیچے)</label><input id="phone" placeholder="+92..."></div>
+</div>
+<label>فائل شامل کریں (TXT یا Word)</label>
+<input type="file" id="file" accept=".txt,.docx">
+<p class="hint">اسکین شدہ PDF کی نقل کے لیے عبید رضا کو بھیجیں؛ یہ مفت سافٹ ویئر لکھا ہوا متن کمپوز کرتا ہے۔</p>
+</div>
+
+<div class="card">
+<h2>✍️ تصنیف و متن</h2>
+<div>
+<button class="ghost" onclick="tpl('book')">کتاب کا خاکہ</button>
+<button class="ghost" onclick="tpl('thesis')">مقالے کا خاکہ</button>
+<button class="ghost" onclick="ins('# نیا باب\n')">باب</button>
+<button class="ghost" onclick="ins('## نئی فصل\n')">فصل</button>
+<button class="ghost" onclick="ins('﴿ آیت یہاں ﴾\n')">آیت</button>
+<button class="ghost" onclick="ins('« حدیث یہاں »\n')">حدیث</button>
+<button class="ghost" onclick="footnote()">فٹ نوٹ [1]</button>
+</div>
+<label>متن لکھیں یا چسپاں کریں — # باب، ## فصل، [1] فٹ نوٹ نشان</label>
+<textarea id="text" placeholder="# باب اول&#10;یہاں متن لکھیں..."></textarea>
+<label>فٹ نوٹ حوالے (ہر سطر ایک حوالہ، ترتیب سے)</label>
+<textarea id="notes" style="min-height:90px" placeholder="صحیح بخاری، ج1، کتاب الایمان، حدیث نمبر: 1، دار طوق النجاۃ، بیروت"></textarea>
+<label>ماخذ و مراجع (ہر سطر: نام کتاب | مصنف | مطبوعہ)</label>
+<textarea id="sources" style="min-height:90px" placeholder="صحیح بخاری | امام محمد بن اسماعیل بخاری | دار طوق النجاۃ، بیروت"></textarea>
+<div style="text-align:center;margin-top:14px">
+<button onclick="compose()">📚 کتاب کمپوز کریں</button>
+<button class="ghost" onclick="window.print()">🖨️ PDF محفوظ کریں</button>
+<button class="ghost" onclick="download('html')">HTML ڈاؤن لوڈ</button>
+<button class="ghost" onclick="download('doc')">Word ڈاؤن لوڈ</button>
+</div>
+</div>
+<div id="book"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ if(f.name.endsWith('.txt')){$('text').value=await f.text()}
+ else{const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});$('text').value=r.value}};
+function ins(s){const t=$('text');t.value+=s;t.focus()}
+function footnote(){const n=($('text').value.match(/\[\d+\]/g)||[]).length+1;ins('['+n+']')}
+function tpl(k){$('text').value=k==='book'?
+`# باب اول: تعارف\nمقدمہ یہاں لکھیں۔\n## فصل اول\nمتن یہاں لکھیں۔\n# باب دوم\n## فصل اول\nمتن یہاں لکھیں۔\n# خاتمہ\nنتائج یہاں لکھیں۔`:
+`# مقدمہ\nموضوع کا تعارف، اہمیت اور طریقۂ تحقیق۔\n# باب اول\n## فصل اول: مفہوم و تعریف\n## فصل دوم: شرعی حیثیت\n# باب دوم\n## فصل اول\n## فصل دوم\n# خاتمہ: نتائج و تجاویز`}
+function arabic(s){return s.replace(/([\u0600-\u06FF][\u0600-\u06FF\sً-ٰٟٱ-ۓۖ-ۭ،؛؟«»﴿﴾]{12,})/g,m=>/[ً-ٟ]/.test(m)?'<span class="ar">'+m+'</span>':m)}
+function compose(){
+ const title=$('title').value||'کتاب کا نام',author=$('author').value||'مصنف کا نام',
+ pub=$('publisher').value||'۔۔۔۔۔',phone=$('phone').value||'';
+ const lines=$('text').value.split('\n').filter(x=>x.trim());
+ const heads=lines.filter(l=>l.startsWith('#')).map(l=>l.replace(/^#+\s*/,''));
+ const notes=$('notes').value.split('\n').filter(x=>x.trim());
+ let body='',usedNotes=[];
+ lines.forEach(l=>{
+   if(l.startsWith('## '))body+='<h3>'+esc(l.slice(3))+'</h3>';
+   else if(l.startsWith('# '))body+='<h2>'+esc(l.slice(2))+'</h2>';
+   else{let p=esc(l).replace(/\[(\d+)\]/g,(m,n)=>{usedNotes.push(+n);return '<sup>('+n+')</sup>'});
+     body+='<p>'+arabic(p)+'</p>'}});
+ let fn=usedNotes.length?'<div class="fn">'+[...new Set(usedNotes)].map(n=>'('+n+') '+esc(notes[n-1]||'')).join('<br>')+'</div>':'';
+ const src=$('sources').value.split('\n').filter(x=>x.trim()).map(l=>{const c=l.split('|');return '<tr><td>'+esc((c[0]||'').trim())+'</td><td>'+esc((c[1]||'').trim())+'</td><td>'+esc((c[2]||'۔۔۔۔۔').trim())+'</td></tr>'}).join('');
+ $('book').innerHTML=`
+ <div class="page"><div class="frame">
+   <div class="sher">مسلک اعلیٰ حضرت سلامت رہے۔<br><br>مسلک اعلیٰ حضرت پہ قائم رہو<br><br>زندگی دی گئی ہے اسی کے لیے</div>
+   <div class="btitle">${esc(title)}</div>
+   <div class="author">مصنف: ${esc(author)}</div>
+   <div class="pesh">پیش کش: فیضان رضا ریسرچ سینٹر انٹرنیشنل</div>
+ </div></div>
+ <div class="page"><div class="rights">
+   <h2 style="text-align:center">جملہ حقوق</h2>
+   <div class="r"><b>نام کتاب:</b><span>${esc(title)}</span></div>
+   <div class="r"><b>مصنف:</b><span>${esc(author)}</span></div>
+   <div class="r"><b>ناشر:</b><span>${esc(pub)}</span></div>
+   <div class="r"><b>پیش کش:</b><span>فیضان رضا ریسرچ سینٹر انٹرنیشنل</span></div>
+   <div class="iltimas"><h3>التماس</h3><p>قارئین کرام سے التماس ہے کہ کتاب میں کوئی غلطی نظر آئے تو مطلع فرمائیں۔</p><div dir="ltr">${esc(phone)}</div></div>
+ </div></div>
+ <div class="page"><div class="intisab"><h2>انتساب</h2>
+   امام اعظم ابو حنیفہ نعمان بن ثابت<br>﴿۞﴾<br>غوث اعظم سید محی الدین عبد القادر جیلانی<br>﴿۞﴾<br>
+   مجدد اعظم اعلیٰ حضرت امام احمد رضا خان قادری<br>﴿۞﴾<br>مفتی اعظم حکیم الامت مفتی احمد یار خان نعیمی گجراتی<br>﴿۞﴾<br>
+   مصنف اعظم حضرت علامہ مولانا مفتی فیض احمد اویسی<br>﴿۞﴾<br>
+   پیر طریقت رہبر شریعت عاشق مدینہ پاسبان مسلک رضا یادگار اسلاف حضرت علامہ مولانا ابو بلال محمد الیاس عطار قادری رضوی ضیائی دامت برکاتہم العالیہ
+ </div></div>
+ <div class="page"><h2 style="text-align:center">فہرستِ مضامین</h2><div class="toc">${heads.map((h,i)=>'<div><span>'+esc(h)+'</span><span>'+(i+5)+'</span></div>').join('')}</div></div>
+ <div class="page"><div class="body">${body}${fn}</div></div>
+ <div class="page"><h2 style="text-align:center">ماخذ و مراجع</h2>
+ <table><tr><th>نام کتاب</th><th>مصنف/مؤلف</th><th>مطبوعہ</th></tr>
+ <tr><td>قرآن پاک</td><td>کلام باری تعالیٰ</td><td>۔۔۔۔۔</td></tr>${src}</table></div>`;
+ $('book').style.display='block';
+ $('book').scrollIntoView({behavior:'smooth'});
+}
+function download(kind){compose();
+ const html='<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><title>'+esc($('title').value)+'</title></head><body>'+$('book').innerHTML+'</body></html>';
+ const blob=new Blob([html],{type:kind==='doc'?'application/msword':'text/html'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=($('title').value||'book')+(kind==='doc'?'.doc':'.html');a.click()}
+</script>
+</body>
+</html>
